@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting Started with neuromapr</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting Started with neuromapr</h1>
+
+
+
+<p>Two brain maps look correlated. But the brain is spatially
+autocorrelated—nearby regions tend to have similar values simply because
+they are neighbours. A standard correlation test ignores this structure,
+which inflates p-values and produces false positives.</p>
+<p>neuromapr exists to answer one question honestly: <strong>is the
+similarity between two brain maps more than spatial structure alone
+would predict?</strong></p>
+<p>It generates surrogate maps that preserve the spatial autocorrelation
+of the original data, then measures where the real correlation falls in
+that null distribution. The framework follows Markello et
+al. (2022).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(neuromapr)</span></code></pre></div>
+<div id="comparing-two-brain-maps" class="section level2">
+<h2>Comparing two brain maps</h2>
+<p>The core workflow: load data, compare, interpret. We simulate two
+brain maps here to keep things self-contained, but in practice you would
+read real data from GIFTI or NIfTI files.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n <span class="sc">*</span> <span class="dv">3</span>), <span class="at">ncol =</span> <span class="dv">3</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>distmat <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(coords))</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>map_a <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>map_b <span class="ot">&lt;-</span> <span class="fl">0.4</span> <span class="sc">*</span> map_a <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.8</span>)</span></code></pre></div>
+<p>Two maps with a planted correlation around 0.4, plus a distance
+matrix describing the spatial layout. The simplest comparison:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">compare_maps</span>(map_a, map_b, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>result</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; ── Brain Map Comparison</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; Method: pearson</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; r = 0.5302, p = 1.4e-08</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; n = 100</span></span></code></pre></div>
+<p>The <code>r</code> and parametric <code>p</code> tell the familiar
+story. But that <code>p</code> assumes independence between
+observations—an assumption the brain violates everywhere.</p>
+</div>
+<div id="adding-a-spatial-null-model" class="section level2">
+<h2>Adding a spatial null model</h2>
+<p>To get an honest p-value, we generate surrogate versions of
+<code>map_a</code> that preserve its spatial autocorrelation, then check
+whether the observed correlation is unusual against correlations with
+those surrogates.</p>
+<p>neuromapr provides eight null model methods. For parcellated data
+with a distance matrix, variogram matching (<code>burt2020</code>) is a
+strong default:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>result_null <span class="ot">&lt;-</span> <span class="fu">compare_maps</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  map_a, map_b,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">null_method =</span> <span class="st">&quot;burt2020&quot;</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">distmat =</span> distmat,</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">n_perm =</span> <span class="dv">500</span><span class="dt">L</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>)</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; Generating burt2020 nulls ■■■■■■■■■■■■                      37% | ETA:  8s</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; Generating burt2020 nulls ■■■■■■■■■■■■■■■■■■■■■■■■■         80% | ETA:  3s</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>result_null</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; ── Brain Map Comparison</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; Method: pearson</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; r = 0.5302, p = 1.4e-08</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; n = 100</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; Null model: burt2020 (500 permutations)</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; p_null = 0.002</span></span></code></pre></div>
+<p>The <code>p_null</code> value now accounts for spatial
+autocorrelation. If it remains small, the relationship between the two
+maps is unlikely to be an artifact of shared spatial structure.</p>
+</div>
+<div id="visualising-the-null-distribution" class="section level2">
+<h2>Visualising the null distribution</h2>
+<p>The comparison object stores all null correlations, making it
+straightforward to see where the observed value falls:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>null_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">r =</span> result_null<span class="sc">$</span>null_r)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>obs_r <span class="ot">&lt;-</span> result_null<span class="sc">$</span>r</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(null_df, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> r)) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    <span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.7</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>    <span class="at">xintercept =</span> obs_r,</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Null correlation (r)&quot;</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Count&quot;</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Null correlations from 500 variogram-matching surrogates. The dashed red line marks the observed correlation." src="data:image/png;base64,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gmbLLQTi9Q/7YAsqayckuy9a2wACa1UgpF9Ha3UpFvCdgF5ATw+RdOjQwXexE7CYi6npuVs6mpCoaBKr1wKi2ClA/9jZL22JSi9smMy+2JY6WdYOARIgO/qBKBBAAAEEEEAggwKcA5RBbDaFAAIIIIAAAnYIkADZ0Q9EgQACCCCAAAIZFCAByiA2m0IAAQQQQAABOwRIgOzoB6JAAAEEEEAAgQwKkABlEJtNIZANgenTp8ujjz4ac9N6DyO9c3ky5b333pM777zTLKrfMLzxxhvN9aaSWTcbyzSON9ntb9++PbronDlzoldZj0704IneQVzv7Rar6DW9fvvb38aaxTQEEEhTgAQoTUBWR8B2gYa7y5uLZb755pstQv3Nb34jmigkU959991oAqQXavz1r39tdQLUON5k2qc3s7zrrruii+q1sv72t79F//biifbJ0qVLRS9oGqscfPDB5tpcn3zySazZTEMAgTQESIDSwGNVBPwioDfePP/880UTF0psgbfeeqvJjL/+9a/y+9//vsk0t/+46qqr5Fe/+lXCavWK7Xq/PgoCCLgrQALkrie1IWClgN7vTe9TlOjDdtGiRebq0o0boFcGv+222xpPSvr522+/LePHj5dTTjlFfve738mGDRui6+rzCRMmmPsn/ehHP5L58+dH573++uuih+Z0BEbX1d+xpukKeshK23T88ceL1qO3JYhX9LDd7bffLmeeeaaMHDlSLr/88uitYfQw05o1a+Spp54SHRXTcs8998gjjzwSrU5vS3LeeefJcccdZ66grrebcYqO5EyZMkXeeecdGTt2rJx44onm0FXjGxM7yzq/NcFSB719jZZ4bdS2vfLKK2a+sy6/EUAgfQESoPQNqQEB6wX23Xdf0UNh+tAP8ljlo48+anGukH6gO/cci7VOvGk6mvKDH/xAVq1aJaNHjxb9sD/jjDPM4lu2bJHBgwebw0ua4ITDYXMzSeeO2h9//LGJ89prrzVXudb7Z8WatnPnTjniiCPMvdNOPfVUc9Xsk046SWbNmhUzLE169LwejeuEE06Ql156SY455hiz/W9+85tSWloqe++9twwcONCsr/d2eu2118xzvaee3htq27Ztph2arBxyyCGmfbqAHqLSc600CVPro446Sq655hqTFJkKYvzQxE7jdkqsNuo8vf2Jxvv44487i/IbAQRcEChwoQ6qQAABHwhccMEF5kNUf7///vvm8v5eha2HdvQGvXfffbfZhN4t+6yzzhJNsh588EFzq4/Vq1dLUVGR6Lk3mnhcffXV5jCdrrBx40aT2GiipEXvg9Z8mo7UrF+/3oy6lJWVycUXXywHHHCAGVk699xzzXrOj4qKCunZs6dokjVgwAAz+cADDzQjNV999ZVo4qTnNB155JFNkhJnfR0t0nvqOcnVT3/6U3OPNh19ck4w1xvValKliZGWL774Qp5//nmJd582vS/Y8OHDzbLOj+ZtdKb379+fESAHg98IuCTACJBLkFSDgB8EHnjgAZNI6OiKV0VvL6gJlh4qckr37t1NcqAjLXrStd5oUpMfp2iCpIezVqxYYSa1a9dODjvsMGd2zGmLFy82d9/WREiTJ3188MEH5rBS829VdevWzRxK08NgDz30kEyaNEluvvlmU6+OMCUqOmKlh8f0sFbjMmrUKJN8OdP0flFO8qPT9ttvP9mxY4czu8nvuro6M6qlo0WNS6x263ytS78RRkEAAfcESIDcs6QmBKwX0JEWPQw2Y8aMmCMKze+NrDfVbWvRQ1P6wa+HlGIVPYykcTQuvXr1Mn8658zoDV71xO3Gpfk0TUzat29vltNl9aEJhSY3zdfVk7/1XJrvfe975jCYrnfOOec0rj7uc72hqZZYMTvx6nyts3HRGJp7OvM1HrUtLi52JpnfzdvozNTEKF4y5SzDbwQQaJsAh8Da5sXSCPheQL8NNnfuXNFDYToS4ZRYH7J6mKqtpUOHDuZwk47m6EiPFj3PRw+BXXbZZbL//vvL3//+9ybV6t9653v92rd+LTyZovXoeTo6kuMkPJ9++qlJ7Hr06NGkCj2ZW0+Q1nOSnFEXnaZFY0tUdPRFR6s0Rk2gnKInbjcfpXLmtfZbjTR+NdJzkloren5QqttqrW7mI5CrAk3/xcpVBdqNQI4JzJw5U/Tcl127dkVbrufP6GGohx9+2IxO6MnPzzzzTHR+W55ceOGFcscdd5gEpaamxnwLTE8o1m886fkzK1eulKlTp5pzgV599VW5//77zTe+NAlLtlx00UXmAoJ6QUYdDdLzgXRUR2NufHhN6+vdu7foaI3zTbTPPvtMnMOAzqUB9DDZhx9+aOppHEN+fr6Ul5ebb4TpdYH0kJkeStRvfuk3ylIten6Tc8ivtTr03Ck94ZuCAALuCZAAuWdJTQj4RmCvvfYy31pqHLB+c0lHaPRr3Ho+iyYWel5NKkWTixEjRpjzZvQEZf3Gk57IrIeJhg0bJn/84x/N1811pEbPrdHRjdmzZ7dpU5pM6Tr33Xef9OnTR/T8Ij1MpV+5b16GDx8uP/nJT8xoiy6r3+jSk5P1kJNzJezTTjvNjIwNHTq0+eomVj2nSb+11qVLF5k8ebLZztlnn91i2WQnaEKzbNmypBbX5UiAkqJiIQSSFgg1HKOOJL00CyKAQOAFdFSosrJSnPNy0mmwnnSs59DEqkvfevRkZR2d0a96p1P0G1eaTDUf+Wlep45G6be1NAGMVXS+HhZsfj6Ps6y2R0fO4l252Vkumd86YqVJm57Mrd9Ii1d05ExHmvQwWMeOHeMtxnQEEGijAAlQG8FYHAEEEHBL4JZbbhE9b0lHxOIV/bbZ6aefbkaw4i3DdAQQaLsACVDbzVgDAQQQcEVAzz869NBDzSUCmn/LTDegX33Xq0/rVbWdE71d2TCVIICAkADxIkAAAQSyKKCHG/XQXawTwPWEa/2WWrxLCmQxbDaNgO8FSIB834U0AAEEEEAAAQTaKsC3wNoqxvIIIIAAAggg4HsBEiDfdyENQAABBBBAAIG2CpAAtVWM5RFAAAEEEEDA9wIkQL7vQhqAAAIIIIAAAm0VIAFqqxjLI4AAAggggIDvBf4Pnl9Uf/5wdX8AAAAASUVORK5CYII=" alt="Null correlations from 500 variogram-matching surrogates. The dashed red line marks the observed correlation." />
+<div class="figcaption">Null correlations from 500 variogram-matching
+surrogates. The dashed red line marks the observed correlation.</div>
+</div>
+<p>When the observed correlation sits well outside the null
+distribution, the relationship is more likely genuine. When it sits
+inside, spatial autocorrelation alone can explain the similarity.</p>
+</div>
+<div id="pre-computing-null-distributions" class="section level2">
+<h2>Pre-computing null distributions</h2>
+<p>Generating nulls is the expensive part. If you want to compare the
+same map against several targets, generate once and reuse:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>nulls <span class="ot">&lt;-</span> <span class="fu">generate_nulls</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  map_a,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;moran&quot;</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">distmat =</span> distmat,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">n_perm =</span> <span class="dv">200</span><span class="dt">L</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">42</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>nulls</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; ── Null Distribution</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; • Method: moran</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; • Permutations: 200</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; • Observations: 100</span></span></code></pre></div>
+<p>The <code>null_distribution</code> object has <code>print</code>,
+<code>summary</code>, <code>plot</code>, and <code>as.matrix</code>
+methods. The <code>summary</code> gives per-element null means and
+standard deviations. The <code>plot</code> method shows the null
+distribution for a chosen element:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">plot</span>(nulls, <span class="at">parcel =</span> <span class="dv">1</span><span class="dt">L</span>)</span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Built-in plot method for a null_distribution object." src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAGACAYAAABFmt0fAAAEDmlDQ1BrQ0dDb2xvclNwYWNlR2VuZXJpY1JHQgAAOI2NVV1oHFUUPpu5syskzoPUpqaSDv41lLRsUtGE2uj+ZbNt3CyTbLRBkMns3Z1pJjPj/KRpKT4UQRDBqOCT4P9bwSchaqvtiy2itFCiBIMo+ND6R6HSFwnruTOzu5O4a73L3PnmnO9+595z7t4LkLgsW5beJQIsGq4t5dPis8fmxMQ6dMF90A190C0rjpUqlSYBG+PCv9rt7yDG3tf2t/f/Z+uuUEcBiN2F2Kw4yiLiZQD+FcWyXYAEQfvICddi+AnEO2ycIOISw7UAVxieD/Cyz5mRMohfRSwoqoz+xNuIB+cj9loEB3Pw2448NaitKSLLRck2q5pOI9O9g/t/tkXda8Tbg0+PszB9FN8DuPaXKnKW4YcQn1Xk3HSIry5ps8UQ/2W5aQnxIwBdu7yFcgrxPsRjVXu8HOh0qao30cArp9SZZxDfg3h1wTzKxu5E/LUxX5wKdX5SnAzmDx4A4OIqLbB69yMesE1pKojLjVdoNsfyiPi45hZmAn3uLWdpOtfQOaVmikEs7ovj8hFWpz7EV6mel0L9Xy23FMYlPYZenAx0yDB1/PX6dledmQjikjkXCxqMJS9WtfFCyH9XtSekEF+2dH+P4tzITduTygGfv58a5VCTH5PtXD7EFZiNyUDBhHnsFTBgE0SQIA9pfFtgo6cKGuhooeilaKH41eDs38Ip+f4At1Rq/sjr6NEwQqb/I/DQqsLvaFUjvAx+eWirddAJZnAj1DFJL0mSg/gcIpPkMBkhoyCSJ8lTZIxk0TpKDjXHliJzZPO50dR5ASNSnzeLvIvod0HG/mdkmOC0z8VKnzcQ2M/Yz2vKldduXjp9bleLu0ZWn7vWc+l0JGcaai10yNrUnXLP/8Jf59ewX+c3Wgz+B34Df+vbVrc16zTMVgp9um9bxEfzPU5kPqUtVWxhs6OiWTVW+gIfywB9uXi7CGcGW/zk98k/kmvJ95IfJn/j3uQ+4c5zn3Kfcd+AyF3gLnJfcl9xH3OfR2rUee80a+6vo7EK5mmXUdyfQlrYLTwoZIU9wsPCZEtP6BWGhAlhL3p2N6sTjRdduwbHsG9kq32sgBepc+xurLPW4T9URpYGJ3ym4+8zA05u44QjST8ZIoVtu3qE7fWmdn5LPdqvgcZz8Ww8BWJ8X3w0PhQ/wnCDGd+LvlHs8dRy6bLLDuKMaZ20tZrqisPJ5ONiCq8yKhYM5cCgKOu66Lsc0aYOtZdo5QCwezI4wm9J/v0X23mlZXOfBjj8Jzv3WrY5D+CsA9D7aMs2gGfjve8ArD6mePZSeCfEYt8CONWDw8FXTxrPqx/r9Vt4biXeANh8vV7/+/16ffMD1N8AuKD/A/8leAvFY9bLAAAAOGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAACoAIABAAAAAEAAAJAoAMABAAAAAEAAAGAAAAAAEIEMHcAAEAASURBVHgB7d0JfFTVvcDxf/aVfREUUQRUFHhKhWddPkAVoYpotdpKizRisbXuWNdWadFWxIpa7aI+gwvKUxQR911RnwqKIG6oSFmFQMISSEK2N/9j73QyZCYzyZ252+98PpPM3c4953tuZv4599x7MxpDSUgIIIAAAggggECABDIDVFeqigACCCCAAAIIGAECIA4EBBBAAAEEEAicAAFQ4JqcCiOAAAIIIIAAARDHAAIIIIAAAggEToAAKHBNToURQAABBBBAgACIYwABBBBAAAEEAifgyQDonnvukfPOO09WrFjRbIN9+OGHZvnnn3/e7PJYM//v//7PbLd+/XqzSvR0rO2i59fX15t85s+fH170hz/8Qf7617+GpxN9s3nz5hZXter7zTffmHUXLVpk9r969eoWt010hehytLY+ie6P9RBAAAEEEEilgCcDoFdeeUXuvvtu+cUvfiENDQ17+KxcudIsX7t27R7L4s3QgErzLS8vN6tFT8fbNnKZlknz0UDESo899pg8++yz1mSLv2tra2XMmDHyz3/+s8V1rfpu2rTJrPvVV1+Z/UcHLS1mFGOFp556SgYMGNBkabL1abIxEwgggAACCDgskO3w/tu0e+2hufXWW+Xyyy9vUz7p2PiJJ56QnJychHdVVVUlL7zwghx77LEtbjNq1ChZunSp9O/fv8V1W7PC66+/Llu3bm2yabL1abIxEwgggAACCDgs4MkeIDVr166dHHnkkfL73/9eWjrVVVlZKatWrRLtVYlM+qWu8+1IFRUV8vLLL4vVCxOdZ3FxsRQWFjaZvWPHDlm4cKG89NJLEtlbtXv3brFOX2m+Wka9YffOnTvD75cvXy7Lli0z+Wlg1b59e8nKymqSv05Y5frss8/26C3TfZaVle2xje7PCni0Ptu3bzfr6HzNT1Nz9dFyL1myRJ577jlTTrNixI/I8tfU1Mg777xjXrt27YpYS0RddF+6fry0bt26cHl0/VdffVW0ra2k27/22mvhHj1rvvU7mfJGelvbax10/jPPPCMfffSRRNcjsnzanhrQajlJCCCAAAIuENBHYXgt/eQnP2ns0KFDY+hLvTE/P78xFAg11tXVhasROj2jj/doDAUWZt6sWbPM9McffxxeR99cc801Zn7oi6zZ9WJtF5lJKKhqPO200xpDwYd56X5/97vfmXyvvfba8KqHHnpoY+iUVnhayxgKWsx6uq1ud9JJJzVu2bKlMRREmGmdZ71CX66NDz30kJm+6667wvPvuOOORqu+7777rsn/4YcfNsunTJlifLKzs830kCFDGkOny8Jl2H///RtPP/308LS+CQUFZt2rr77azD/llFPC+9KyXHHFFWZ+dH1efPHFRs1P17Hqc/zxxzeuWbPGrK8//vd//9csD/UeNYYC2HC+3bp1a3zjjTfC6/397383y7Qe8VLotFzj+eef3/jDH/4wnJfWdcGCBY2PPvpoY25urpmvv/WYiTxGEilvLG8t0/3339/YsWNHk39mZqb53bVr18bQac5wka3y/ehHPwqXT31+9rOfNepxQ0IAAQQQcE7Asz1AoS8SOfjgg2XatGkS+uKXv/zlLzor7SkUZMjzzz8voS9cqa6ulsWLF0voiztuOXS9s88+W0IBgvzrX/8yPR6hYMv0JIQCGhk0aJBYA5pDQZroWJ6CgoJwntdff7387W9/k9tvv11CwVd4fvQbHYekY3V0f2+//bZs2LBBfvzjH5vepOh1Y00/+OCD8qtf/UpCgYUph+47Omnvhua7zz77yBdffGH2pybaQxX68t+j50kHsP/pT38SHWweCkREe2J+85vfhLM98MADZcKECRIKqMLzYr3RMVLaG/Xll1+aOvbu3VvGjx8voUBNSktLZePGjXLRRRdJKPiSefPmmWySLW+0dyiQlokTJ0oo8JKvv/7atJ8OeA/9GTeph+5M20DHhL355puml0+3mz17tkQOkI9VN+YjgAACCKROwNMBkLJcdtll8v3vf1+uu+460dM86Ux6ukWv7Ar1QphARIOE733vey1e7aVfyjrGZ/DgwaJf2Brc6BejBlGhXiBzKqtz586mKnrarEuXLk2qdckll8ivf/1r88WuQUesdOaZZ8rYsWNNfkcddZQJOvSKMT1VlGjSU41W8KXliD6Np/n8+c9/Fj0dNGfOHNHgRR1Gjx5tglINCK3Aw9rnb3/7W7ngggukZ8+eouOXzjrrLHMqSQMhTT/4wQ/kgQceMO1qbRPrd1FRkYR6Y6Rfv36idQz1WJmARD01EOrevbtokKrJOj6SLW+0t542LCkpEQ1WDzjgAGMybtw4OfXUU03gGuppChc31FMpjzzyiBnLpW01ffp0s+yDDz4Ir8MbBBBAAIH0C3g+AAqdfjD/6WdkZJirwvQS9HQl7QnQ//pHjBjRZJf6pa7lipX2228/Ofroo2Xq1KkmYAqdMjO9F6HTUTJ06NBYm4XnH3744eH38d6ceOKJTRZrYKFJB0zbmdRBg7levXo1yVaDOU3R+zvssMOarGdtFzl+p8kKcSb69u0bDtB0NQ2ENGngZ6XQKTbzVoNOTcmWN9pbHe+77z7Jy8szvY/ae6cD8a3AUnvcrHTQQQc1Kd9ee+1lBsO3pq5WnvxGAAEEEGi7QOxv6bbnnbYc9EvmhhtukPfff19uueWWhPerwUtbkjWgNbqHRgcld+rUKW7WeupHT2/pAOMbb7xRjjnmGNOboAODW0rac5JI0kHikckqZ7zL41tjooOptaclOqmB9gaFxjU1WRRtYw3ebs2+e/To0SRva8Kqq05rcByZki1vtLf2dp1zzjmivXTa+3jVVVeZgfjam6cpsh7RddXlGhxHrqPzSAgggAAC6RXwRQCkZJdeeqk5BaLjNT755JMmilZvTOR/5rqCdcPDJisnMXHIIYeYtXVsTWTSUyDWVVSR8yPf66kkDXx07IqOI9HxPLpNaLBu5GrNvo/+Qm92pdDM6DJY9bXG1qiLHSb77rtvs5Z6qk8tdExTqpLVtsnkn2x5o71Dg9tFe31uuukmCQ3ylm+//VaefvppMyZNy0Fwk0xrsC4CCCDgjIBvAiD9ItRBr/pbx3hEJr1EXJN+WVlJv5jbOg4jdCWUOb3x+OOPW9ma33q5c7xTcToupk+fPqI3GNSk40h0oK4GPxpM6ekR64s9cjyJWTmJH3o5emSaO3eu6Q2xeobUJfLye11XB5RHJ+2h0YG8zd10UtfV03Y64Dn6dgQ68FhT9CkkM9PBH20tr15ar709OrbIOn2nt1iweu/itb2D1WbXCCCAAAIRAr4JgLROOgBXT4XpKYrIpKcpQpdCm1MVejfm0CXXJtiI/vKP3CaR93p6R68+00Guf/zjH80AWM1fr5qyApjm8tGB0jouRQcD68Bh7QHSK4M0QBk5cmT4HjtaZs1PryqzBgg3l1+seTowXMeq6Km6e++911wxpwODdbyOphEjRpjxOaFL3kUHR+s6F154YZMxK7qeDuTV4EdPL2rwFp10ex0srYOA9V5IemWbPq5Ee0r0KrUjjjgiepO403qFlN4AUvNKRWprefU40zrqFWh6OlGDxjPOOEM+/fRTU1y9jxEJAQQQQMDdAr4KgJRar9jRq4Eik45P0cu59ctKB+bq5ecavMyYMSNytVa916ux9FJ8vdxZe3L0cnAd1GxdxdVcpnpKJXSvG1MGvQJKB+7qmJLhw4eby9Z1Gw2gNEDSG+yF7huzR+9Kc/lGz9MgRC8H194mLefPf/5zE5hY6+lNJHWwsF6ZpEGZTmsgFn1lme5fBxtfeeWV5koya3vrtwZzepm91lkHgOspNg1+dH8a4FljfKz1W/qtvWBvvfVWszdpbGnbRJa3tbwaCGogqR6alwaSOrBdL/3XpJe8kxBAAAEE3C2QERqv0LaRwO6uX5PSaVW1t0UHterl03YnzVtPjSTzyAsdP6LPHtMgSHt8opP2/OgpsXgBVfQ2kdPac6Pl0lM11uXskcv1/bZt20wZNFCKl3Qws542i1c/HdStd4/WgCl67Ey8vJ1a1pbyattoT5C6aUBNQgABBBDwjkCgAiDvNAslRQABBBBAAIFUCvjuFFgqscgbAQQQQAABBPwhQADkj3akFggggAACCCCQhAABUBJYrIoAAggggAAC/hAgAPJHO1ILBBBAAAEEEEhCgAAoCSxWRQABBBBAAAF/CBAA+aMdqQUCCCCAAAIIJCFAAJQEFqsigAACCCCAgD8ECID80Y7UAgEEEEAAAQSSECAASgKLVRFAAAEEEEDAHwKevH//HXfcIRUVFeEW0EdIdO3a1Tzna++99w7PT/cbfd6YPnds9OjRcXetTwvXJ9aff/75rX7ERdwdsBABBBBAAAEE4gp48lEY+tBRfcaVPm9Kkz6TSZ94rg/R1Idv6gNJnUgnnHCCHHrooTJz5sy4u7/sssvMOitXrjTPkYq7MgsRQAABBBBAwHYBT/YAqYI+ofzGG28Mg2gQpIHPBRdc4FgAFC5MjDdr1qyRX/3qV/Lqq6/GWIPZCCCAAAIIIJAOAd+MAdLTYKeffrps3LhR9AnrmrSH5ZJLLpExY8bIaaedJjNmzDC9RbqspqZGfvnLX8qiRYvMdldccYXpVdq8ebPcdNNNcvLJJ8tVV10lH3zwga4eTg888ICceeaZMm7cONOLU1dXF17W0ptJkyaZfSxYsKClVVmOAAIIIIAAAikU8E0ApEbPP/+8FBUVSbdu3eSbb76RwYMHS3l5uUyYMEH69+8v06ZNk9/97neGs7a2Vu69914ZP3685OXlydatW6Wqqkp++MMfio7l0aBJg6Sjjz7a5KUbXXzxxTJlyhST11FHHSU333xzUr1Nur/nnntOevXqZcrADwQQQAABBBBwRsCzp8DefPNNuf76642a9tq89tpr8tlnn8n06dMlKytLvvjiC/nJT34i99xzj2RmZppTZmVlZfLuu+82kdbTZjogWZMOrtYepK+++kq0R0mTnlp7+eWXZfjw4XLnnXfKQw89JGeddZZZpttqYPXGG2+Y5WZmnB+9e/eOs5RFCCCAAAIIIJAuAc8GQGvXrpV33nnHOBUWFsrxxx8vf/3rX+W4444z87QHZ8SIEWa8jQZGn376qQlkevTo0cT2v//7v8PTS5YskWOPPTYc/OiCu+66yyx/+OGHpbGx0ZwyW7p0aXib4uJiWbx4cUIBUHgj3iCAAAIIIICAowKeDYD01FXkIOhoxWXLlpnL0bUnR4MaPZVVWVlpeoYi1+3SpUt4Unt/Yp2e0lNk2dnZ5nRZRkZGeJsLL7zQXPkVnsEbBBBAAAEEEHC9gGcDoJZkp06dKgcffLDp9dFTYpreeust0XvwxEp6ef3HH3/cZPGtt94qu3btkmHDhomOG9LB0Tr+R5Pmdf/998uBBx7YZBsmEEAAAQQQQMDdAr4aBB1Jrae6dAC0DmzWU1fz58+XuXPnmoHNketFvtertDRI0vv47Ny5Uz766CMzcPqII46QkSNHykEHHSTXXXedfPLJJ1JdXS0aZF155ZXSvn37yGx4jwACCCCAAAIuF/BtAKQ3G+zQoYPstdde5i7ROj5IL4P/+uuvZfv27c02y+GHHy56mfsNN9wgempML3W/6KKLzBVhOTk5JojS3qBBgwaZPF955RVzxZjehZqEAAIIIIAAAt4R8OSdoJPh3bJlixnU3K5du4Q30x6jdevWyT777COR432sDLZt2yZ6/5/I8UPWMn4jgAACCCCAgPsFfB8Aub8JKCECCCCAAAIIpFvAt6fA0g3J/hBAAAEEEEDAOwIEQN5pK0qKAAIIIIAAAjYJEADZBEk2CCCAAAIIIOAdAQIg77QVJUUAAQQQQAABmwQIgGyCJBsEEEAAAQQQ8I4AAZB32oqSIoAAAggggIBNAgRANkGSDQIIIIAAAgh4R4AAyDttRUkRQMBmgYbQDU3rQ4+1ISGAQPAEPPcw1LKyMnMX5lQ1VUFBgXTs2FE2bNiQql3Ylm+nTp2koqLCtvxSkVFeXp507txZNm3aFPdBtKnYd7J5esFTH8mij17ZvHmzeThvsnVM5/pe8Pzqjr/L+nlPyah3Xo37nMB0usXalxc89c75+hzGrVu3mucwxqqLG+br57ze1V/v/O/mpJ47duwwz6d0czn1mZj6DM14DxxPd/mt759Y+6UHKJYM8xFAAAEEEEDAtwIEQL5tWiqGAAIIIIAAArEECIBiyTAfAQQQQAABBHwr4LkxQHqOOTMzdXGb9fT3VO7DrqMp1RZ2lNPy9EpZ3d7ueNpxVP4nj4x/v+X4/I9JW9556fjUeurfu9vHAGk5vXR8esFTTTV5LgDSQU2p/JLKzv6OpLi4+DshF//MysoSt5dTy6ipqKjI9R80XvC0jv3CwkJpaGhw8dEp4gXPXseNlM779Ra9+CE3NxdPmwTy8/PF+iy1KUvbs9ELCvRzyQsp1d97dhiop34uuSkAaukz0nMBUHXoktW60KWrqUr6QagH2/bt21O1C9vy1atC3F5OtdQPw8rKSlddHdBcI3jBUz9k9BjVqy1qa2ubq4Zr5nnBs3DwobL/8SOlvLzcE1eBuf3vXXsqNKioqqryxFVgenWVm76wm/vj1aBCv/f0b97Nya1XgcUzS925pHh7ZRkCCCCAAAIIIOCgAAGQg/jsGgEEEEAAAQScESAAcsadvSKAAAIIIICAgwIEQA7is2sEEEAAAQQQcEaAAMgZd/aKAAIuEFj14CPywrgzXFASioAAAukWIABKtzj7QwAB1wjUbN4iW1d86ZryUBAEEEifgOcug08fDXtCIDmBkpKS5DaIWru0tDRqDpMIIIAAAqkSoAcoVbLkiwACCCCAAAKuFSAAcm3TUDAEEEAAAQQQSJUAAVCqZMkXAQRcL5Dbob0U79vL9eWkgAggYL8AAZD9puSIAAIeEehzztly0ktPe6S0FBMBBOwUIACyU5O8EEAAAQQQQMATAgRAnmgmCokAAggggAACdgoQANmpSV4IIIAAAggg4AkBAiBPNBOFRAABBBBAAAE7BQiA7NQkLwQQ8JRAxYcfyYpZD3mqzBQWAQTsESAAsseRXBBAwIMCm954S5bcdIsHS06REUCgrQIEQG0VZHsEEEAAAQQQ8JwAAZDnmowCI4AAAggggEBbBQiA2irI9ggggAACCCDgOQECIM81GQVGAAEEEEAAgbYKZLc1A7ZHAAEEvCqw7xmnyUE/GufV4lNuBBBogwABUBvw2BQBBLwtUNhrb+nevbuUl5d7uyJtLH1JSUmbcigtLW3T9myMgBMCnAJzQp19IoAAAggggICjAgRAjvKzcwQQQAABBBBwQoAAyAl19okAAggggAACjgoQADnKz84RQMBJgfqaGtm9fYeTRWDfCCDgkAABkEPw7BYBBJwX+Opv98i8Ycc6XxBKgAACaRcgAEo7OTtEAAEEEEAAAacFCICcbgH2jwACCCCAAAJpFyAASjs5O0QAAQQQQAABpwUIgJxuAfaPAAIIIIAAAmkX4E7QaSdnhwgg4BaBDoccLLmNjW4pDuVAAIE0CqQ1AKqsrJSlS5fK0UcfHa7i6tWrZf369eHpLl26SP/+/cPTvEEAAQRSJdBj9PHSfcL4wD8KI1W+5IuAmwXSFgBVV1fL1KlTJTMzs0kAdO+998rGjRulY8eOxmnw4MEEQG4+YigbAggggAACPhBISwC0cuVKueaaa6RDhw7mFen25ZdfyvTp06V3796Rs3mPAAIIIIAAAgikTCAtAdCuXbvk2muvlS1btsizzz4brozO16cwl5WVyZtvvikjRoyQXr16hZfrmxdeeEEWLFgQnnfJJZfIPvvsE562+01WVpbJ0uqRsjt/O/PLyckJ95zZma+deWmPn6b27dtLo8vHWjjtmcgxl5GRYTyLi4vxNBJt+2F5FhUVSUFBQdsyS/HWTh+f8aoXfewWFhZKXl5evE0cX5abm2s+P93+uaRQemxq+7s5afn0+9NNnnV1dXHJ0hIADRw40BTi9ddfb1KYr7/+WmpCt6JftGiRaWANbkpKSuSkk04Kr6fLt2/fHp5WXOtLNTzTxjfWB2Iq92FjcVNqYUc5LUd1tWztyDdVeVjlTVX+8fJNZN+Woa7rpg+aWPVKpE6xtk3nfMrZNu1oPz1Oo+e1bQ+p2dorn0te8LTK6KbPJS1TvJSWAChWAQYMGCDz5s2TTp06mVX69esn9913X5MAaNy4caIvK2lvkfYapSpppK3/zaRyH3aVXd0qKirsyi4l+eh/gZ07d5Zt27ZJfX19SvZhV6ZOeyZyzOl/WV27djX/FNTW1tpV9ZTk47RnIpXa+OwLsvOjj2XAH641/4wlso1T67jZ0zp29QunR48esnPnTqmqqnKKKqH96ue8fi656Qu7uYKrp54tUVM3J+3l1zK66XO+pV5IR+8DtHXr1iZf4DoOSAdENzQ0uLmdKRsCCPhEYMdXK2XtS6/4pDZUAwEEkhFwNADS6PvSSy81/yloFP7000/L8OHDPdF1mgwy6yKAAAIIIICAuwQcPQXWt29fOe2002Ty5Mmig5W0C23atGnuEqI0CCCAAAIIIOA7gbQGQHqVl74i08SJE2XChAmiN0nUAIiEAAIIIIAAAgikWsDRU2BW5fRqAYIfS4PfCCCAAAIIIJBqAVcEQKmuJPkjgAACzQkceMlv5MxPP2xuEfMQQMDnAgRAPm9gqocAArEF9LLtjFAPNAkBBIInwF9+8NqcGiOAAAIIIBB4AQKgwB8CACCAAAIIIBA8AQKg4LU5NUYAAQQQQCDwAgRAgT8EAEAguAKVK7+R9a+9GVwAao5AgAUIgALc+FQdgaALrJv/jCz89UVBZ6D+CARSgAAokM1OpRFAAAEEEAi2AAFQsNuf2iOAAAIIIBBIgbQ+CiOQwlQaAQQQQCClAiUlJa3Ov7S0tNXbsqG3BegB8nb7UXoEEEAAAQQQaIUAPUCtQGMTBBDwh0CP40fKPt873B+VoRYIIJCUAAFQUlysjAACfhLoMOhQ6d69u5SXl/upWtQFAQQSEOAUWAJIrIIAAggggAAC/hIgAPJXe1IbBBBAAAEEEEhAgAAoASRWQQABBBBAAAF/CRAA+as9qQ0CCCCAAAIIJCBAAJQAEqsggIA/Bb7+x70y/6iR/qwctUIAgbgCBEBxeViIAAJ+Fqirqpbq8go/V5G6IYBADAECoBgwzEYAAQQQQAAB/woQAPm3bakZAggggAACCMQQIACKAcNsBBBAAAEEEPCvAAGQf9uWmiGAQAsCBXv3lK6HH9bCWixGAAE/ChAA+bFVqRMCCCQk0Psnp8txj8xKaF1WQgABfwkQAPmrPakNAggggAACCCQgQACUABKrIIAAAggggIC/BAiA/NWe1AYBBBBAAAEEEhAgAEoAiVUQQAABBBBAwF8CBED+ak9qgwACSQiULXxHlt5yWxJbsCoCCPhFgADILy1JPRBAIGmB8sUfyuf3zkp6OzZAAAHvCxAAeb8NqQECCCCAAAIIJCmQneT6jq+el5cnBQUFKStHdvZ3JO3atUvZPuzKWMvq9nJmZWWZ6hYVFUljY6NdVU9JPk57JtKWmZnf/c9SWFgoDQ0NKXGwK1OnPROpR25OjllNP1Nyc3MT2cSxddzsGX3s5ufni5bXCym67G4ss37vWX/7biyflikn9Lfkts/5lj4jvXGERrR4bW1tSj/49UDTP96qqqqIvbrzrR5wbi+nfqnol0t1dXVK282OFnLaM5G21C8VDX5qamqkrq7OjmqnLA+nPROpmGW4e/du0Zebk5s9I4/d4uJiY6nHqBdSZNndWF4NKvR7z+3l1ADNbZ/zLQXhnguANKKzPrRScbDqh4ymVO7DrnJrj4rby2n1ANXX14u+3Jyc9kykLTMyMgyhWiayvpPeTnsmUveGf/dK4pmIVux1rGPROj5T/TkduyTJL7HKnvyW6dvCC5769+62z3nr+ydWSzEGKJYM8xFAwPcCfX7xM/nhc0/6vp5UEAEE9hQgANrThDkIIBAQgdxOnaR9n/0DUluqiQACkQIEQJEavEcAAQQQQACBQAgQAAWimakkAggggAACCEQKEABFavAeAQQQQAABBAIh4LmrwALRKlQSAQTSIrC7okK2V+4U6dghLftjJwgg4B4BAiD3tAUlQQCBNAt8M2u2rJ/3lIx659U079ne3ZWUlNibIbkhEAABToEFoJGpIgIIIIAAAgg0FSAAaurBFAIIIIAAAggEQIAAKACNTBURQAABBBBAoKkAAVBTD6YQQAABBBBAIAACDIIOQCNTRQQQaF6g8xFDpEPXLs0vZC4CCPhagADI181L5RBAIJ5At2OPku6nnyrl5eXxVmMZAgj4UIBTYD5sVKqEAAIIIIAAAvEFCIDi+7AUAQQQQAABBHwoQADkw0alSggggAACCCAQX4AAKL4PSxFAAAEEEEDAhwIEQD5sVKqEAAKJCayeM1de+enExFZmLQQQ8JUAAZCvmpPKIIBAMgJVG76VzR8tTWYT1kUAAZ8IEAD5pCGpBgIIIIAAAggkLkAAlLgVayKAAAIIIICATwS4EaJPGpJqIICAdwVKSkq8W3hKjoBHBegB8mjDUWwEEGi7QHZhgeR36dz2jMgBAQQ8J0AA5Lkmo8AIIGCXQN/zJskpb79qV3bkgwACHhIgAPJQY1FUBBBAAAEEELBHgADIHkdyQQABBBBAAAEPCRAAeaixKCoCCCCAAAII2CNAAGSPI7kggAACCCCAgIcECIA81FgUFQEE7BXY9vEnsvKxJ+zNlNwQQMATAgRAnmgmCokAAqkQ+Pbl12TR7/+YiqzJEwEEXC5AAOTyBqJ4CCCAAAIIIGC/AAGQ/abkiAACCCCAAAIuF0hrAFRZWSlvv/32HiRffPGFvPjii7J58+Y9ljEDAQQQQAABBBCwWyBtAVB1dbVMnTpV5s+f36QOM2fOlBkzZsiSJUtk0qRJsnr16ibLmUAAAQQQQAABBOwWSMvDUFeuXCnXXHONdOjQwbysSqxatUoWLlwoc+fOlczMTJkzZ47Mnj1brr76amsVfiOAAAIpE9jnlLHSd/TxKcufjBFAwL0CaQmAdu3aJddee61s2bJFnn322bCGBkaDBw82wY/OHDJkiDzzzDPh5fpGe450eys1NDRIRkaGNWn7bytv67ftO7A5Q7eXM7J8ke9tZrAtOyfLmMi+I9eJfG8bgM0Zub2M7fr2kW7dukl5eXlKP1dsZnVddlY7W7+1gJHvXVfgiAJ5oZxaRsoZ0Wg2vU1LADRw4EBT3Ndff71JsTds2NCkR6h9+/YmSIpcqbS0VG677bbwrCeeeEIOPfTQ8HSq3vTo0SNVWduar1fK2b17d1vrnarMnPRMZt9du3ZNFYGt+SZTJ1t3nGRmnTvzRPgkyZqsHt3OHTt2bLLczRPRZXdjWdu1ayf6cnsqKipyVREjO0+aK1haAqDmdqzzsrKypL6+Pry4rq5OCgoKwtP65oQTTpDevXuH5+lptIqKivC03W9yc3NFGzGV+7CrzFrOnTt32pVdSvLJycmR4uJi2bZtm2jvnZuT056JHHP6N6P/KGzfvr3J344bXdPpedZZZ7WJ4LHHHhP9/Gltauv+W7tft2w3ZsyYNhXlkUceadP2bdnY7WXXYLKqqkpqamraUs2Ub6vf3VpGN33Oa69ZYWFhzLo7GgBp1/OyZcvChdNu6J49e4an9U3fvn3Ny5pZVlZmTotZ03b/troZ9dSb25MecG4vZ2Njo2HUP4zIYNeNtk57JtKWGlBq2r17t9TW1rqRMVwmpz3DBUngjVq6/QsmgWp4dpVEjn23Vi4dZdfgPB37aYuxdh647XM+Ly8vbpXSdhVYc6UYOnSoLF++XNasWWP++1qwYIEMGzasuVWZhwACCNgvEArQM/4dpNufOTkigICbBRztAdKu/MmTJ8u5554reg5+v/32k/Hjx7vZi7IhgICPBAav3SgHbE7dKXUfUVEVBHwnkHAANGrUKJk3b54ZzxGpMGvWLHMTw4cffjhydrPvR4wYIfqKTGPHjpXRo0ebrjMdK0JCAAEEEEAAAQRSLRA3AHrvvffkpZdeMmV466235KabbpL8/PxwmXRMx5NPPin9+/cPz2vNGx3XYI1taM32bIMAAggggAACCCQjEDcA6tevn1x22WWmd0YHCeo9evQqFCtp0LL//vubmxxa8/iNAAIIIIAAAgi4XSBuANSlS5fws7vGjRsnepqL01Rub1LKhwACCCCAAAItCcQNgCI3fuqpp0xPkD6rK/pyUQ2Koi9fj9yW9wgggIAbBbYV5Mv6Du6/wZwb7SgTAl4XSDgAevzxx83VWlu3bt2jzmeccYY8+uije8xnBgIIIOBmgX917Sj6IiGAQPAEEg6Azj//fDn11FPl17/+tblkPZKK02KRGrxHAAEEEEAAAbcLJBQA6W33N23aJNOnTxevPNPJ7fCUDwEEEEAAAQScE0joTtB6w8I+ffrI4sWLnSspe0YAAQQQQAABBGwSSKgHSPd1ww03yKWXXipr1641wVB29n821V6hdDyh3aY6kw0CCCCAAAIIBFzgP1FMCxA6Bkif6H3eeeftsSaDoPcgYQYCCHhAYN/ybdJtx04PlJQiIoCA3QIJB0AbN24U68ne0YWIvDli9DKmEUhUoKSkJNFVm12vtLS02fnMTEwgiP6ddlZJ71AQREIAgeAJJBwAlZeXxwyACgoKpFOnTsHTo8YIIIAAAggg4EmBhAOgAQMGmFNgzdWSU2DNqTAPAQQQQAABBNwqkHAApA9D1YefWmnHjh3y4Ycfyl133WUuj7fm8xsBBBBAAAEEEHC7QMIB0MCBA/eoyzHHHCO7du2SP/3pT3LPPffssZwZCCCAAAIIIICAGwUSug9QvILrM8A+/vjjeKuwDAEEEHClwPJ9usvTgw90ZdkoFAIIpFYg4R6g999/X+rq6sKl0ffffvut3HjjjTJixIjwfN4ggAACXhFoyMyUBq8UlnIigICtAgkHQCeccEKzg6D1NNi0adNsLRSZIYAAAggggAACqRRIOABavXr1HpfBFxUVSeQdoVNZUPJGAAEEEEAAAQTsEkg4ANLngW3dulUefvhhWbFihfTo0UMOP/xwGTlypOTm5tpVHvJBAAEEEEAAAQRSLpBwALRs2TLR02B6R+jBgwdLWVmZbNiwQcaMGSPz5s2T/Pz8lBeWHSCAAAJ2ChTV7JaC3bV2ZkleCCDgEYGErwKbPHmyfP/735c1a9bI0qVLZd26deY+QJ9//rncfvvtHqkuxUQAAQT+I9B3U7kc89Xq/8zgHQIIBEYgoQBI7/WzePFic8VXr169DE5GRoY5BXbZZZfJq6++GhgwKooAAggggAAC3hdIKADKDF0qqg9C1UAoOu3cubPJ5fHRy5lGAAEEEEAAAQTcJpBQAKTje/ReP1deeaUsWrTIBEPV1dXy3HPPyR133CGjRo1yW70oDwIIIIAAAgggEFMgoQBIt/7HP/5hBkAPGzZM9tprL+ncubOceOKJcsQRR8iUKVNi7oAFCCCAAAIIIICA2wQSvgqsf//+8sEHH8jLL78sOvBZe4UOO+wwOfroo91WJ8qDQKsETj311FZtx0beFVjfsZ3szMuVM71bBV+UvKSkxBf1oBLeEkg4ANJq5eXlyUknnWRe3qompUUAAQT2FNjcrkj0RUIAgeAJtHgKrL6+Xm666SbRO0FHJj39ddVVVzU7MDpyPd4jgAACCCCAAAJuE4gbAK1du9bc+0ef9aU3QIxMnTp1kptvvtncCVoHRJMQQAABBBBAAAGvCMQNgH7/+99LVVWVLF++XIYOHdqkTrNnz5Z3331XPv74Y/n73//eZBkTCCCAAAIIIICAmwXiBkAvvPCC/PKXv5Q+ffo0Wwe9Imzs2LGi65EQQAABBBBAAAGvCMQNgPQmh4MGDYpbl+HDh5uHpMZdiYUIIICACwUO3lAmJ3zylQtLRpEQQCDVAnGvAjvqqKPktddeM+N8YhXkvffeS+ul8IWFhZKVlRWrOG2eb+WtY5zcnnJycsTt5dS7iGtq3759yjndbtESQCLl10fQaGrXrp25IWlLeaZzeXT5vXB85tbVS2HoYajFxcWiny0kBJIViD7uk90+kfULCgokNzc3kVUdWyc7O1v0pU+NcEuqq6uLW5S4AdAPfvADM77n7LPPln79+u2R0RtvvCHz58+Xhx56aI9lqZqhj+NoqVJt2bceaB07dpSKioq2ZJOWbfUPz+3l1Fsn6E0zt2/fLnpFYSqT2y1aqnsi5degQk137NghtbXueop5dPm9cHxabVJZWSk1NTXWJL8RSFgg+rhPeMMEV+zRo4cZi6tnZNyc9J9cLWOqP+eTMdDPyngpbgB08cUXyzvvvCNDhgyR3/72t+bhp3oX6BUrVpiHo955553y85//XEaPHh1vHyxDAAEEEEAAAQRcJRA3ANIut8cee0wuv/xymTVrllx33XWm8Hpa48ADD5Rbb71VLrzwQldViMIggAACCCCAAAItCcQNgHRjPad32223mdemTZtk1apVcsghh5hz5i1lznIEEEDAzQLVOdmyLT9+N7mby0/ZEECg9QItBkCRWXfv3l30RUIAAQT8ILCiR1fR1y/9UBnqgAACSQnEvQw+qZxYGQEEEEAAAQQQ8IgAAZBHGopiIoAAAggggIB9AkmdArNvt+SEgP0CJSUl9mdKjmkToP3SRs2OEEAgJEAPEIcBAggggAACCAROgB6gwDU5FUYAAUug+/ZK6bSr2prkNwIIBEiAAChAjU1VEUCgqUCPbZVywGb33/W9aamZQgABOwQ4BWaHInkggAACCCCAgKcECIA81VwUFgEEEEAAAQTsECAAskORPBBAAAEEEEDAUwIEQJ5qLgqLAAIIIIAAAnYIEADZoUgeCCDgSYEv9+oirx+0vyfLTqERQKBtAlwF1jY/tkYAAQ8LVOXmiL5ICCAQPAF6gILX5tQYAQQQQACBwAsQAAX+EAAAAQQQQACB4AkQAAWvzakxAggggAACgRdgDFDgDwEAEAiuQHZ9vWTXNwQXgJojEGABAqAANz5VRyDoAoesL+NRGEE/CKh/YAU4BRbYpqfiCCCAAAIIBFeAHqDgtj0195lASUmJz2pEdRBAAIHUCdADlDpbckYAAQQQQAABlwoQALm0YSgWAggggAACCKROgFNgqbMlZwQQcLnA5uJCl5eQ4iGAQKoECIBSJUu+CCDgeoH1ndqLvkgIIBA8AU6BBa/NqTECCCCAAAKBFyAACvwhAAACCCCAAALBEyAACl6bU2MEEEAAAQQCL0AAFPhDAAAEEEAAAQSCJ8Ag6OC1OTVGAIF/C/Qpq5Ce23bggQACARSgByiAjU6VEUDgO4F21TXSfcdOOBBAIIACjvcArV69WtavXx+m79Kli/Tv3z88zRsEEEAAAQQQQMBuAccDoHvvvVc2btwoHTt2NHUbPHgwAZDdrUx+CCCAAAIIINBEwPEA6Msvv5Tp06dL7969mxSMCQQQQAABBBBAIFUCjgZAu3btkvLycikrK5M333xTRowYIb169WpS1w8++EDee++98LyxY8dKp06dwtN2v8nO/o6kuLjY7qxtzy8rK0vcXk4to6bCwkJpbGy03cBPGSbSlpmZ3w3bKygokLy8PFdVP7r8Xjg+GzIypD70ys/Pl5ycHFd5UhhvCEQf96kodW5urmSEjlM3J/37cdvnfEvfOY4GQF9//bXU1NTIokWLRD/QL7nkEikpKZGTTjop3M5Lly6V++67Lzw9cuTIPYKk8EIb3xQVFdmYW2qy0j8IL5RTa69/GKT4Asm0pf69uC2dccYZbitSi+VZ3msv0deC005rcV1WQKA5gWT+bpvbPpF5GgDpy81Jv4+sDgS3lLO6ujpuURwNgAYMGCDz5s0L9+j069fPBDuRAdA555wj+rKS9hbpmKFUJf1i0fFIqdyHXWXXnrCKigq7sktJPtpL0blzZ9m8ebPU19enZB9+yTSRY07/y+ratavpOa2trfVL1akHAp4VSOTvti2V69Gjh1RWVsrOne6+WrF9+/amjG76nNfvn3j/fDt6GfzWrVubfIHrOCA9mBoaGtpyvLAtAggggAACCCAQV8DRAGjbtm1y6aWXSlVVlRkf8vTTT8vw4cPFGucQt+QsRAABBBBAAAEEWing6Cmwvn37ymmhc++TJ0+Wuro60S60adOmtbIqbIYAAggggAACCCQm4GgApEWcOHGiTJgwwZzj1ACIhAACCKRLoOOuKimqqZV1nfjsSZc5+0HALQKOngKzEPSUF8GPpcFvBBBIl0DvLdtk6Kp16dod+0EAARcJuCIAcpEHRUEAAQQQQACBAAgQAAWgkakiAggggAACCDQVIABq6sEUAggggAACCARAgAAoAI1MFRFAAAEEEECgqYDjV4E1LQ5TCCCAQPoE/tWlo2wp5jEt6RNnTwi4R4AAyD1tQUkQQCDNAtsK80VfJAQQCJ4Ap8CC1+bUGAEEEEAAgcALEAAF/hAAAAEEEEAAgeAJEAAFr82pMQIIIIAAAoEXYAxQ4A8BANwiUFJS4paiUA4EEEhQwOt/t6WlpQnW1H+r0QPkvzalRgggkKDAwLUb5eSPPk9wbVZDAAE/CRAA+ak1qQsCCCQlkNnYKFmhFwkBBIInQAAUvDanxggggAACCARegAAo8IcAAAgggAACCARPgAAoeG1OjRFAAAEEEAi8AAFQ4A8BABAIrsCO/DzZ1K4ouADUHIEAC3AZfIAbn6ojEHSBb7p1En2REEAgeAL0AAWvzakxAggggAACgRcgAAr8IQAAAggggAACwRMgAApem1NjBBBAAAEEAi9AABT4QwAABBBAAAEEgidAABS8NqfGCCDwb4G9K7bL4DXf4oEAAgEUIAAKYKNTZQQQ+E6ga+UuOWBzBRwIIBBAAQKgADY6VUYAAQQQQCDoAtwHKOhHAPVHAAEEEAisQElJSZvqXlpa2qbtndyYHiAn9dk3AggggAACCDgiQADkCDs7RQABBBBAAAEnBTgF5qQ++0YAAUcFPt27m6zYq4ujZWDnCCDgjAABkDPu7BUBBFwgUJeVJfoiIYBA8AQ4BRa8NqfGCCCAAAIIBF6AACjwhwAACCCAAAIIBE/Ac6fAsrOzRV+pSjk5OSbr/Pz8VO3CtnyzQl33bi+n5ZmXlycNDQ221Z2MEEAAAQScF7C+g/T7yG2f8xkZGXGBUhdJxN1t6xe2VKHW5/zdllb+1u+25pfq7b1STnXwUllT3W7k7w6Bgt21kldXJ1sLC9xRIEqBgMcErM91/W293FIFq2yxyuO5AKi2tlbqQh9YqUyFhYVSVVWVyl3YkrdG3m4vp/5HoKmmpkbq6+ttqTeZIGCXQP+NW8yjMJ48fIBdWZIPAoESsL6DtLe/urraVZ/z1vdPrAZhDFAsGeYjgAACCCCAgG8FCIB827RUDAEEEEAAAQRiCRAAxZJhPgIIIIAAAgj4VoAAyLdNS8UQQAABBBBAIJaA5wZBx6oI8xFAAIFkBb7tUCw1OXwMJuvG+gj4QYC/fD+0InVAAIFWCWxqXyz6IiGAQPAECICC1+Zxa1xSUhJ3OQsRQAABBBCwBNr6nVFaWmpllfbfjAFKOzk7RAABBBBAAAGnBQiAnG4B9o8AAggggAACaRcgAEo7OTtEAAEEEEAAAacFCICcbgH2jwACjgkc+O1mGfnZSsf2z44RQMA5AQIg5+zZMwIIOCyQX1snHaprHC4Fu0cAAScECICcUGefCCCAAAIIIOCoAAGQo/zsHAEEEEAAAQScECAAckKdfSKAAAIIIICAowIEQI7ys3MEEHBSYHd2luzMzXGyCOwbAQQcEuBO0A7Bs1sEEHBe4POe3URfJAQQCJ4APUDBa3NqjAACCCCAQOAFCIACfwgAgAACCCCAQPAECICC1+bUGAEEEEAAgcALEAAF/hAAAAEEEEAAgeAJMAg6qs1/+tOfRs1JbrK0tDS5DVgbAQQcE+i6Y6d0qKqRr7t3dqwM7BgBBJwRoAfIGXf2igACLhDYe+sOGbRuowtKQhEQQCDdAgRA6RZnfwgggAACCCDguAABkONNQAEQQAABBBBAIN0CBEDpFmd/CCCAAAIIIOC4AAGQ401AARBAAAEEEEAg3QJcBZZucfaHAAKuEdCrv9Z1bOea8lAQBBBInwABUPqs2RMCCLhMYGderuiLhAACwRPgFFjw2pwaI4AAAgggEHgBAqDAHwIAIIAAAgggEDwBAqDgtTk1RgABBBBAIPACBECBPwQAQCC4ApkNDZJdXx9cAGqOQIAFXBEAffHFF/Liiy/K5s2bA9wUVB0BBNItMHDdJhm7bEW6d8v+EEDABQKOB0AzZ86UGTNmyJIlS2TSpEmyevVqF7BQBAQQQAABBBDws4Cjl8GvWrVKFi5cKHPnzpXMzEyZM2eOzJ49W66++mo/m1M3BBBAAAEEEHBYwNEAaOXKlTJ48GAT/KjDkCFD5JlnnmlC8uCDD8o999wTnnf33XdL//79w9Nue9O9e/e0FUmDxnTuL20VY0cIIIAAAoEQSOV3WHV1dVxDRwOgDRs2SIcOHcIFbN++vWzZsiU8rW802Bk3blx4Xn5+vlRVVYWn7X7z5JNPiu6jsrKyVVmnsmzRBdJyttTA0du0NK29cXamrKwsKSgokJ07d0pjY6OdWdueVyo87S6kBr2FhYWya9cuaQgN4HVz8oLnJzfPlFWPPi7z5s2TepcPhvaCpx6PxcXF5nOprq7OzYen5OXlSU1NjavLqIUrKiqS3bt3S21travLmpuba8qY7Od8Kr8zW/qMdDQA0i/HyA8d/YPRL8vIdOSRR4q+rFRWViY7duywJm3/rfvXD5pU7sOuQmdnZ7u+nPohYwVAkW1tl4Gd+XjBMycnJxwAuf0D0Que+f0OkP1PPdn8U+X2L0MveGZkZIQDoFR+sdnxd6/fP/qPbrJf2HbsO5k8NADSY1P/iXRz0g4MLaObPuf1+ydecnQQdLdu3aS8vDxcPn3fs2fP8DRvEEAAgVQK9BwzSv77pmmp3AV5I4CASwUcDYCGDh0qy5cvlzVr1oj2/ixYsECGDRvmUiqKhQACCCCAAAJ+EXD0FJh2mU2ePFnOPfdc6dy5s+y3334yfvx4v9hSDwQQQAABBBBwqYCjAZCajB07VkaPHm3OcergORICCCCAAAIIIJBqAccDIK2gDuzUFwkBBBBAAAEEEEiHgKNjgNJRQfaBAAIIxBJYv+BZefuiKbEWMx8BBHwsQADk48alagggEF9gx1crZe2Lr8RfiaUIIOBLAQIgXzYrlUIAAQQQQACBeAIEQPF0WIYAAggggAACvhQgAPJls1IpBBBAAAEEEIgnQAAUT4dlCCCAAAIIIOBPgdBzUEgRAk888UTjwQcf3Bh6jk3EXN62VuC1114znuvWrWttFmwXIbB06VLjuWzZsoi5vG2tQOgu9Mbz9ddfb20WbBchEHoWlPEMPVw2Yi5v2yJw2GGHNf7P//xPW7Jg2xgC9ABFxbX69Fh9hbyiljDZGgF1xLM1cs1vg2fzLq2da3m2dnu2aypgeepvkj0C+nDRlp5qbs+egpcLAVDw2pwaI4AAAgggEHgBAqCoQ6BXr14yZswYycrKilrCZGsEunfvbjwLCgpasznbRAl07NjReOpvUtsFCgsLjWe3bt3anhk5SHZ2tvHcZ5990LBJ4IQTTpA+ffrYlBvZRApkhLoq6auMFOE9AggggAACCPhegB4g3zcxFUQAAQQQQACBaAECoGiRf09/8skn8sorr8jWrVtjrMHsZAS++uorCV0RJqGr65LZjHXjCHz++eeyatWqOGuwqCWBL774Ql588UXZvHlzS6uyPEGByspKefvttxNcm9XiCVRUVMjLL78sGzZsiLcay1opQADUDNzll18ujzzyiHz66ady3nnnydq1a5tZi1mJClx22WXyz3/+U/TL5he/+IW8//77iW7KejEEvvnmG5kyZYp89tlnMdZgdksCM2fOlBkzZsiSJUtk0qRJsnr16pY2YXkLAtXV1TJ16lSZP39+C2uyuCUBNbzoootE/9b/8Ic/yG233dbSJixPUiA7yfV9v7oebLW1tXLLLbeYuu7atctE4PrFTUpeYPny5VJWViYPPvig2figgw6SOXPmyLBhw5LPjC2MgH4wlpaWSocOHRBppYD2nC1cuFDmzp0rmZmZ5picPXu2XH311a3Mkc1Wrlwp11xzjTkuOTbbdjzope/6makBug6A/tnPfiZnnnmmTJw4UTp16tS2zNk6LEAPUJjiuzd6sN1+++1mQk9/hW48J/vtt1/UWkwmKnDIIYfI3XffHV5927Ztov8lklovoFfUhW6MJv3795eMjIzWZxTgLfXLevDgwSb4UYYhQ4aYHt8Ak7S56vrP4rXXXitnnXVWm/MKegZ6FfL9998fvvpLPzP11KIGRiT7BAiAYljquIDTTz/dRNtHH310jLWY3ZKA/ndtXQK/adMm81/N2Wef3dJmLI8joJfFdunSxazBRZxxoOIs0jEVkb0U7du3ly1btsTZgkUtCQwcOFAGDRrU0mosT1CgqKjIrKk3QdR/yvX2LF27dk1wa1ZLRCDwp8Beeukl0cGkmvS/QCvY0S+ZY445Ru644w654YYb5I9//GMinoFfJ5annlq88sorpaSkRI488sjAOyUKEMsz0e1Zr3kB/Q878r/purq6cKDe/BbMRSD9AjU1Nea7R//R0d41kr0Cge8B0huh6X+C+srPz5eNGzeawbrKrMt+9KMfyeLFi+1V93Fu0Z5aVR2oe+mll8pvfvMbGTt2rI9rb3/VmvO0fy/By1FvfFheXh6uuL7v2bNneJo3CDgtoKcU9YKcdu3aybRp0yQ3N9fpIvlu/4HvAdIeH6vXR1tXeyquuuoqcxWYBkR66Xa/fv181/CpqlC0p15efMUVV5j/Yg4//PBU7da3+UZ7+raiaa7Y0KFDzWmF0MNQTeCzYMECBuanuQ3YXXyB66+/XvSikQsuuCD+iixttUDgA6BoOR0ErWN/Jk+ebB6HodMaEJFaJ/Doo4+aeyldfPHF4Qw6d+4sTz75ZHiaNwikW0DH/Ojf+Lnnnit6POqFDuPHj093MdgfAs0KaK/5u+++a176GWqlO++80wzet6b53TYBHoURw08HnunIez0FQUIAAX8K6C0vdJxFcXGxPytIrRBAIKYAAVBMGhYggAACCCCAgF8FAj8I2q8NS70QQAABBBBAILYAAVBsG5YggAACCCCAgE8FCIB82rBUCwEEEEAAAQRiCxAAxbZhCQIIIIAAAgj4VIAAyKcNS7UQcLuAPiRXn3Id64n2+ugUXZ7IU9r1wZEvvPCC26tM+RBAwEUCBEAuagyKgkCQBPS5RrNmzTKPm2mu3g888IDcdddd0qNHj+YWN5mnAdDzzz/fZB4TCCCAQDwBAqB4OixDAIGUCeiT7PXZcHqjt927d++xH30a9oQJE3gEwB4yzEAAATsECIDsUCQPBBBolYAGQFu3bt2j9+bDDz+U5cuXmzs1Wxnr4yrOOeccOe644+Tss8+W5557zlrU5PfChQvN41ciZ+qdx6dPnx45S7SH6cwzz5Rx48bJzJkzRR+ISkIAgeAIEAAFp62pKQKuE9h3331l1KhR8tBDDzUpm/b+6HPQBgwYYObrqTB9VMUBBxwgEydOFH1Q5IknniiLFi1qsp1OfP755/Lwww83ma8PNH7qqafC8/TRLFOmTJH+/fvLUUcdJTfffLP8+Mc/Di/nDQII+F+AZ4H5v42pIQKuFpg0aZLp0dm+fbvoM7r08RQawMyYMSNcbh2+e6aGAAAC1klEQVQQ/Ze//MU8v0tnajCkT3TX5yXpg02TSStWrBB9ppIGXWeddZbZVIMfDYbeeOMNGT58eDLZsS4CCHhUgADIow1HsRHwi8App5xinsX1+OOPmzFBzzzzjBkTpKenrKRXg23YsEGeeOIJ08OzdOlSqaqqMs/rs9ZJ9Lf2BjU2NpreI83HSvo8MF1GAGSJ8BsBfwtwCszf7UvtEHC9QG5urhnsbJ0G09Nf2jMT+SDi2267Tfr06SN//vOfRXuDtMeme/fuMeumAU5k0l4lK+mYo+zsbMnLy5PMzMzw68ILL5RDDz3UWo3fCCDgcwF6gHzewFQPAS8I6ODm//qv/zK9O9oD9M4774SLrT09V155pdxyyy2iQYqm+vp6EzQ1NDSE17PeaGBTWVlpTZrf33zzTXi6X79+5jTbySefbMb/6ALNTwOvAw88MLwebxBAwN8C9AD5u32pHQKeEBg4cKAZy3PuueeaXpgjjjgiXG7trenSpYt8++23ogGPDoC+6KKLpKamptlTYBrE6HgiDWi050cHPz/99NPh/EaOHCkHHXSQXHfddfLJJ5+YPKZOnWqCLB2DREIAgWAIEAAFo52pJQKuF9DB0G+//XaTS9+10Dk5OeYqrTlz5pjTXnpjRB2v89Of/lSWLFmyR72OPPJI01Ok+RUUFJi7SV911VXh9TS/+fPnm0Bq0KBBojdkfOWVV0RvpqjvSQggEAyBjNC58qYny4NRb2qJAAIeFFi7dq25M7T2CrWUtKdox44dstdee8Vcddu2beb+P9rDREIAgWAJEAAFq72pLQIIIIAAAgiEBDgFxmGAAAIIIIAAAoETIAAKXJNTYQQQQAABBBAgAOIYQAABBBBAAIHACRAABa7JqTACCCCAAAIIEABxDCCAAAIIIIBA4AQIgALX5FQYAQQQQAABBAiAOAYQQAABBBBAIHACBECBa3IqjAACCCCAAAL/D8rlsoVEfJx4AAAAAElFTkSuQmCC" alt="Built-in plot method for a null_distribution object." />
+<div class="figcaption">Built-in plot method for a null_distribution
+object.</div>
+</div>
+<p>Pass the pre-computed object to <code>compare_maps()</code>:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">compare_maps</span>(map_a, map_b, <span class="at">nulls =</span> nulls, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; ── Brain Map Comparison</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; Method: pearson</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; r = 0.5302, p = 1.4e-08</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; n = 100</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; Null model: moran (200 permutations)</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; p_null = 0.00498</span></span></code></pre></div>
+<p>No redundant computation when the same source map appears in multiple
+comparisons.</p>
+</div>
+<div id="working-with-real-brain-map-files" class="section level2">
+<h2>Working with real brain map files</h2>
+<p>In practice, brain maps live on disk. <code>compare_maps()</code> and
+<code>read_brain_map_values()</code> accept file paths directly:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>values <span class="ot">&lt;-</span> <span class="fu">read_brain_map_values</span>(<span class="st">&quot;cortical_thickness.func.gii&quot;</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">compare_maps</span>(</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="st">&quot;path/to/map_a.func.gii&quot;</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="st">&quot;path/to/map_b.func.gii&quot;</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="at">null_method =</span> <span class="st">&quot;moran&quot;</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="at">distmat =</span> distmat</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>)</span></code></pre></div>
+<p>Both GIFTI (<code>.func.gii</code>) and NIfTI (<code>.nii.gz</code>)
+formats are supported. No separate reading step needed.</p>
+</div>
+<div id="accessing-the-neuromaps-atlas-collection" class="section level2">
+<h2>Accessing the neuromaps atlas collection</h2>
+<p>The neuromaps project curates a registry of published brain map
+annotations—PET receptor maps, gene expression, cortical thickness, and
+more. neuromapr provides direct access to this collection:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">neuromaps_available</span>()</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">neuromaps_available</span>(<span class="at">source =</span> <span class="st">&quot;beliveau&quot;</span>, <span class="at">tags =</span> <span class="st">&quot;pet&quot;</span>)</span></code></pre></div>
+<p>Once you find the annotation you want, download it:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>paths <span class="ot">&lt;-</span> <span class="fu">fetch_neuromaps_annotation</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="st">&quot;abagen&quot;</span>, <span class="st">&quot;genepc1&quot;</span>, <span class="st">&quot;fsaverage&quot;</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">density =</span> <span class="st">&quot;10k&quot;</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>)</span></code></pre></div>
+<p>Files are cached locally, so subsequent calls skip the download. The
+registry is fetched from the neuromaps GitHub repository and cached for
+the session.</p>
+</div>
+<div id="custom-metrics-with-permtest_metric" class="section level2">
+<h2>Custom metrics with <code>permtest_metric()</code></h2>
+<p><code>compare_maps()</code> is built around correlation. For other
+metrics—mean absolute error, cosine similarity, anything that takes two
+vectors and returns a scalar—<code>permtest_metric()</code> provides the
+same null model machinery:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>mae <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) <span class="fu">mean</span>(<span class="fu">abs</span>(a <span class="sc">-</span> b))</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>result_mae <span class="ot">&lt;-</span> <span class="fu">permtest_metric</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  map_a, <span class="fu">rnorm</span>(n),</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="at">metric_func =</span> mae,</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="at">n_perm =</span> <span class="dv">200</span><span class="dt">L</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>)</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>result_mae<span class="sc">$</span>observed</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; [1] 1.117007</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>result_mae<span class="sc">$</span>p_value</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; [1] 0.6517413</span></span></code></pre></div>
+<p>Add <code>null_method</code> for spatially-constrained surrogates
+instead of random permutation:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>result_spatial <span class="ot">&lt;-</span> <span class="fu">permtest_metric</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  map_a, <span class="fu">rnorm</span>(n),</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">metric_func =</span> mae,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">n_perm =</span> <span class="dv">200</span><span class="dt">L</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="at">null_method =</span> <span class="st">&quot;burt2020&quot;</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="at">distmat =</span> distmat</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>)</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt; Generating burt2020 nulls ■■■■■■■■■■■■■■■■■■■■■■■           74% | ETA:  1s</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>result_spatial<span class="sc">$</span>p_value</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; [1] 0.8159204</span></span></code></pre></div>
+</div>
+<div id="choosing-a-null-model" class="section level2">
+<h2>Choosing a null model</h2>
+<p>The right model depends on your data:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Recommended method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Parcellated data with distance matrix</td>
+<td><code>&quot;burt2020&quot;</code> or <code>&quot;moran&quot;</code></td>
+</tr>
+<tr class="even">
+<td>Vertex-level with sphere coordinates</td>
+<td><code>&quot;spin_hungarian&quot;</code> or <code>&quot;alexander_bloch&quot;</code></td>
+</tr>
+<tr class="odd">
+<td>Parcellated with sphere coordinates</td>
+<td><code>&quot;baum&quot;</code> or <code>&quot;cornblath&quot;</code></td>
+</tr>
+<tr class="even">
+<td>Spatial autoregressive structure</td>
+<td><code>&quot;burt2018&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>vignette(&quot;null-models&quot;)</code> walks through each method in
+detail.</p>
+</div>
+<div id="what-comes-next" class="section level2">
+<h2>What comes next</h2>
+<p>This vignette covered the essential workflow: compare maps, generate
+spatially-constrained null distributions, and interpret results. From
+here:</p>
+<ul>
+<li><code>vignette(&quot;null-models&quot;)</code> dives into all eight null model
+methods and their assumptions.</li>
+<li><code>vignette(&quot;parcellation&quot;)</code> covers aggregating vertex data
+into parcels and parcel-level null models.</li>
+<li><code>vignette(&quot;surface-geometry&quot;)</code> explains geodesic
+distances, surface graphs, and vertex area calculations.</li>
+</ul>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Markello RD, Hansen JY, Liu Z-Q, et al. (2022). neuromaps: structural
+and functional interpretation of brain maps. <em>Nature Methods</em>,
+19, 1472–1480. <a href="doi:10.1038/s41592-022-01625-w" class="uri">doi:10.1038/s41592-022-01625-w</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

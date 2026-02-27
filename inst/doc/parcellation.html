@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Working with Parcellated Data</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Working with Parcellated Data</h1>
+
+
+
+<p>Most brain imaging analyses eventually need to move between two
+resolutions: vertex-level (one value per surface point, typically
+32k–164k per hemisphere) and parcel-level (one value per brain region,
+typically 50–400). A cortical thickness map is vertex-level. A table of
+regional volumes from the Desikan-Killiany atlas is parcel-level.
+Comparing the two requires converting one to match the other.</p>
+<p>neuromapr provides tools for this conversion—aggregating vertices
+into parcels, mapping parcel values back to vertices, and computing
+parcel centroids on the cortical surface.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(neuromapr)</span></code></pre></div>
+<div id="vertices-to-parcels" class="section level2">
+<h2>Vertices to parcels</h2>
+<p>Suppose you have a vertex-level brain map and a parcellation that
+assigns each vertex to a region. The parcellation is an integer vector
+where each vertex gets a label, with <code>0</code> or <code>NA</code>
+marking the medial wall (vertices that belong to no region).</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>n_vertices <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>vertex_data <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_vertices)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>labels <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>), n_vertices,</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fu">rep</span>(<span class="fl">0.09</span>, <span class="dv">10</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>)</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>parcel_values <span class="ot">&lt;-</span> <span class="fu">vertices_to_parcels</span>(vertex_data, labels)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>parcel_values</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;            1            2            3            4            5            6 </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; -0.001235255  0.142132938 -0.055766033 -0.162060178  0.027356454 -0.019617141 </span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;            7            8            9           10 </span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; -0.114211335 -0.047980452 -0.108683119  0.018359997</span></span></code></pre></div>
+<p>Each parcel gets the mean of its constituent vertices. Medial wall
+vertices (label 0) are excluded automatically.</p>
+<p>The summary function is configurable:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>parcel_sd <span class="ot">&lt;-</span> <span class="fu">vertices_to_parcels</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  vertex_data, labels, <span class="at">summary_func =</span> sd</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>parcel_sd</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;         1         2         3         4         5         6         7         8 </span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; 1.0683513 1.0550975 0.9958556 1.0257398 1.0019210 0.8117328 0.9765293 1.0108265 </span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;         9        10 </span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; 1.0698179 0.9825964</span></span></code></pre></div>
+</div>
+<div id="parcels-back-to-vertices" class="section level2">
+<h2>Parcels back to vertices</h2>
+<p>The reverse operation paints parcel-level values back onto the vertex
+mesh. Every vertex gets its parcel’s value; medial wall vertices get a
+fill value.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>vertex_filled <span class="ot">&lt;-</span> <span class="fu">parcels_to_vertices</span>(parcel_values, labels)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">head</span>(vertex_filled, <span class="dv">20</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;  [1] -0.001235255  0.027356454 -0.047980452  0.018359997  0.018359997</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;  [6] -0.108683119 -0.047980452  0.018359997  0.142132938 -0.162060178</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; [11] -0.114211335  0.142132938 -0.055766033 -0.047980452           NA</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; [16] -0.108683119 -0.114211335 -0.047980452 -0.108683119 -0.001235255</span></span></code></pre></div>
+<p>Vertices with label 0 receive <code>NA</code> by default. You can
+change the fill:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>vertex_filled_zero <span class="ot">&lt;-</span> <span class="fu">parcels_to_vertices</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  parcel_values, labels, <span class="at">fill =</span> <span class="dv">0</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">sum</span>(vertex_filled_zero <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; [1] 95</span></span></code></pre></div>
+</div>
+<div id="the-high-level-wrappers" class="section level2">
+<h2>The high-level wrappers</h2>
+<p><code>parcellate()</code> and <code>unparcellate()</code> add
+file-reading convenience on top of the low-level functions. If your data
+lives on disk as GIFTI files, pass paths directly:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>parcel_vals <span class="ot">&lt;-</span> <span class="fu">parcellate</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="st">&quot;cortical_thickness.func.gii&quot;</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="st">&quot;aparc.label.gii&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>)</span></code></pre></div>
+<p>The function reads the data file, reads the parcellation labels,
+validates that they match in length, and calls
+<code>vertices_to_parcels()</code> underneath.</p>
+<p>When working with vectors already in memory, the wrappers still
+work—they skip the file-reading step:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>parcellated <span class="ot">&lt;-</span> <span class="fu">parcellate</span>(vertex_data, labels)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>unparcellated <span class="ot">&lt;-</span> <span class="fu">unparcellate</span>(parcellated, labels)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">all.equal</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="fu">parcels_to_vertices</span>(parcel_values, labels),</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  unparcellated</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>)</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>The roundtrip is not lossless—parcellation is lossy aggregation. But
+<code>unparcellate(parcellate(x))</code> gives you parcel means
+broadcast back to vertex positions, which is the expected behaviour.</p>
+</div>
+<div id="parcel-centroids" class="section level2">
+<h2>Parcel centroids</h2>
+<p>Some analyses need to know where each parcel lives in 3D space—for
+example, to compute a parcel-level distance matrix.
+<code>get_parcel_centroids()</code> offers three methods for finding the
+representative point of each parcel.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>vertices <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_vertices <span class="sc">*</span> <span class="dv">3</span>), <span class="at">ncol =</span> <span class="dv">3</span>)</span></code></pre></div>
+<div id="average-centroid" class="section level3">
+<h3>Average centroid</h3>
+<p>Take the mean x, y, z coordinates of all vertices in the parcel.
+Fast, but the resulting point may not lie on the actual cortical
+surface.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>centroids_avg <span class="ot">&lt;-</span> <span class="fu">get_parcel_centroids</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  vertices, labels, <span class="at">method =</span> <span class="st">&quot;average&quot;</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">head</span>(centroids_avg)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;          [,1]         [,2]         [,3]</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; 1  0.11396575  0.016773018 -0.065814398</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; 2  0.02388696 -0.035682772 -0.020913744</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; 3  0.07952778  0.101717196  0.091118296</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; 4 -0.08853466 -0.052836153 -0.058780127</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 5  0.01771226  0.044216347  0.046963635</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; 6 -0.03578315 -0.004064188 -0.008321535</span></span></code></pre></div>
+</div>
+<div id="surface-centroid" class="section level3">
+<h3>Surface centroid</h3>
+<p>Find the vertex closest to the average centroid. The result is always
+an actual vertex on the surface, which matters when centroids must
+respect the cortical geometry.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>centroids_surf <span class="ot">&lt;-</span> <span class="fu">get_parcel_centroids</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  vertices, labels, <span class="at">method =</span> <span class="st">&quot;surface&quot;</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>)</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="fu">head</span>(centroids_surf)</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;          [,1]        [,2]       [,3]</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; 1 -0.08089878  0.26659246  0.1365766</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 2 -0.12375518 -0.01086631  0.1036001</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 3  0.38467702 -0.10467462 -0.1120929</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; 4 -0.58301662  0.13731157 -0.1416120</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 5 -0.40958087  0.15919765 -0.1902452</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; 6 -0.47109369 -0.34759792  0.1752621</span></span></code></pre></div>
+</div>
+<div id="geodesic-centroid" class="section level3">
+<h3>Geodesic centroid</h3>
+<p>The most principled approach: find the vertex that minimizes the sum
+of geodesic (shortest-path-on-surface) distances to all other vertices
+in the parcel. This requires the face matrix of the surface mesh and the
+<strong>igraph</strong> package.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>centroids_geo <span class="ot">&lt;-</span> <span class="fu">get_parcel_centroids</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  vertices, labels,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;geodesic&quot;</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">faces =</span> faces</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>)</span></code></pre></div>
+<p>Geodesic centroids are computationally expensive—they compute
+pairwise shortest paths within each parcel. For large parcellations on
+high-resolution meshes, the surface centroid is a practical
+approximation.</p>
+</div>
+</div>
+<div id="building-a-parcel-level-distance-matrix" class="section level2">
+<h2>Building a parcel-level distance matrix</h2>
+<p>A common use case: you have parcellated data and need a distance
+matrix for null model generation. Parcel centroids get you there.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>parcel_distmat <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(centroids_avg))</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">dim</span>(parcel_distmat)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; [1] 10 10</span></span></code></pre></div>
+<p>This distance matrix feeds directly into
+<code>generate_nulls()</code>:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>parcel_map <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(centroids_avg))</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>nulls <span class="ot">&lt;-</span> <span class="fu">generate_nulls</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  parcel_map,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;moran&quot;</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="at">distmat =</span> parcel_distmat,</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="at">n_perm =</span> <span class="dv">100</span><span class="dt">L</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>)</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>nulls</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; ── Null Distribution</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt; • Method: moran</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt; • Permutations: 100</span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt; • Observations: 10</span></span></code></pre></div>
+</div>
+<div id="parcellation-and-null-models-together" class="section level2">
+<h2>Parcellation and null models together</h2>
+<p>The parcel spin methods (<code>baum</code> and
+<code>cornblath</code>) combine parcellation with spin-based null
+generation. They need both spherical coordinates and the parcellation
+vector:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>n_lh <span class="ot">&lt;-</span> <span class="dv">680</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>n_rh <span class="ot">&lt;-</span> <span class="dv">680</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>sphere_coords <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">lh =</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_lh <span class="sc">*</span> <span class="dv">3</span>), <span class="at">ncol =</span> <span class="dv">3</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">rh =</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_rh <span class="sc">*</span> <span class="dv">3</span>), <span class="at">ncol =</span> <span class="dv">3</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>parcellation <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">68</span>, <span class="at">each =</span> <span class="dv">20</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>parcel_data <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">68</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>nulls_baum <span class="ot">&lt;-</span> <span class="fu">null_baum</span>(</span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>  parcel_data, sphere_coords, parcellation,</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>  <span class="at">n_perm =</span> <span class="dv">50</span><span class="dt">L</span>, <span class="at">seed =</span> <span class="dv">1</span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a>)</span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a>nulls_baum</span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt; ── Null Distribution</span></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt; • Method: baum</span></span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt; • Permutations: 50</span></span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt; • Observations: 68</span></span></code></pre></div>
+<p>The rotation happens at vertex resolution, but the output is
+parcel-level: one surrogate value per parcel per permutation. This is
+the right approach when your analysis variable is measured at the parcel
+level but you want the null model to respect vertex-level spatial
+structure.</p>
+</div>
+<div id="practical-considerations" class="section level2">
+<h2>Practical considerations</h2>
+<p><strong>Parcellation size matters for null models.</strong> With
+30–50 parcels, distance-based methods like <code>burt2020</code> and
+<code>moran</code> work well. With hundreds of parcels (e.g., Schaefer
+400), spin-based methods become more attractive because they leverage
+the full vertex-level spatial structure.</p>
+<p><strong>Medial wall handling.</strong> All parcellation functions
+treat label 0 and <code>NA</code> as medial wall. The
+<code>cornblath</code> null model handles medial wall vertices
+gracefully during spin-based reassignment. If your parcellation has
+substantial medial wall coverage, prefer <code>cornblath</code> over
+<code>baum</code>.</p>
+<p><strong>The summary function determines what you are
+testing.</strong> Using <code>mean</code> (the default) tests whether
+the average value in each region relates to another variable. Using
+<code>sd</code> would test whether within-region variability relates to
+it. Choose deliberately.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Markello RD, Hansen JY, Liu Z-Q, et al. (2022). neuromaps: structural
+and functional interpretation of brain maps. <em>Nature Methods</em>,
+19, 1472–1480. <a href="doi:10.1038/s41592-022-01625-w" class="uri">doi:10.1038/s41592-022-01625-w</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
