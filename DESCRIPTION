@@ -1,6 +1,6 @@
 Package: neuromapr
 Title: Spatial Null Models and Transforms for Brain Map Comparison
-Version: 0.2.1
+Version: 0.2.2
 Authors@R: c(
     person("Athanasia Mo", "Mowinckel", , "a.m.mowinckel@psykologi.uio.no",
            role = c("aut", "cre", "cph"),
@@ -33,9 +33,9 @@ URL: https://github.com/lcbc-uio/neuromapr,
         https://doi.org/10.5281/zenodo.18648937
 BugReports: https://github.com/lcbc-uio/neuromapr/issues
 NeedsCompilation: no
-Packaged: 2026-02-22 20:26:24 UTC; athanasm
+Packaged: 2026-04-29 17:55:05 UTC; athanasm
 Author: Athanasia Mo Mowinckel [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0002-5756-0223>)
 Maintainer: Athanasia Mo Mowinckel <a.m.mowinckel@psykologi.uio.no>
 Repository: CRAN
-Date/Publication: 2026-02-27 16:20:02 UTC
+Date/Publication: 2026-04-30 07:50:03 UTC
